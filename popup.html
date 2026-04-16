@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Guard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="14" fill="#1a73e8"/>
+          <path d="M14 7v8l4 2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="14" cy="14" r="5" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+        <span class="name">Search Guard</span>
+        <span class="version">v3</span>
+      </div>
+      <div class="header-actions">
+        <label class="toggle-wrap" title="Enable / disable (Alt+Shift+G)">
+          <input type="checkbox" id="toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Status row -->
+    <div class="status-row">
+      <span id="status-dot" class="dot dot--on"></span>
+      <span id="status-text">Active</span>
+      <span id="schedule-badge" class="badge-pill badge-schedule hidden">⏰ Scheduled</span>
+    </div>
+
+    <!-- Redirect target (F2) -->
+    <div class="section">
+      <div class="section-label">Redirect to</div>
+      <div id="target-buttons" class="target-grid"></div>
+    </div>
+
+    <!-- Block mode (F6) -->
+    <div class="section">
+      <div class="row-between">
+        <div>
+          <div class="section-label">Block mode</div>
+          <div class="section-sub">Show warning instead of redirecting</div>
+        </div>
+        <label class="toggle-wrap toggle-sm">
+          <input type="checkbox" id="block-mode" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Per-engine toggles (F1 + F8) -->
+    <div class="section">
+      <div class="section-label">Engines</div>
+      <ul id="engine-list" class="engine-list"></ul>
+    </div>
+
+    <!-- Stats row (F3 + F7) -->
+    <div class="stats">
+      <div class="stat">
+        <span id="count" class="stat-value">0</span>
+        <span class="stat-label">Redirected</span>
+      </div>
+      <div class="stat">
+        <span id="last-engine" class="stat-value last-engine">—</span>
+        <span class="stat-label">Last engine</span>
+      </div>
+    </div>
+
+    <!-- Footer links -->
+    <footer>
+      <button id="open-options" class="footer-link">⚙ Settings &amp; History</button>
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

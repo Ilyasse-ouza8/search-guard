@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Guard — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar nav -->
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="14" fill="#1a73e8"/>
+          <path d="M14 7v8l4 2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="14" cy="14" r="5" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+        <span>Search Guard</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="#engines"  class="nav-link active" data-section="engines">🔀 Engines</a></li>
+        <li><a href="#schedule" class="nav-link" data-section="schedule">⏰ Schedule</a></li>
+        <li><a href="#custom"   class="nav-link" data-section="custom">⚙️ Custom Engines</a></li>
+        <li><a href="#history"  class="nav-link" data-section="history">📋 History</a></li>
+        <li><a href="#stats"    class="nav-link" data-section="stats">📊 Stats</a></li>
+      </ul>
+      <div class="sidebar-footer">v3.0 · <a id="shortcut-hint" href="#" class="muted-link">Alt+Shift+G to toggle</a></div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="content">
+
+      <!-- ── Engines section ── -->
+      <section id="sec-engines" class="section active">
+        <div class="section-header">
+          <h2>Engines &amp; Redirect Target</h2>
+          <p>Choose which searches to intercept and where to send them.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Redirect Target (F2)</div>
+          <p class="card-desc">All intercepted searches go to this engine.</p>
+          <div id="target-buttons" class="target-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Block Mode (F6)</div>
+          <p class="card-desc">Show an interstitial page instead of silently redirecting. User can choose to continue or redirect.</p>
+          <label class="row-toggle">
+            <span>Enable block mode</span>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="block-mode" />
+              <span class="slider"></span>
+            </label>
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Per-Engine Toggle (F1 + F8)</div>
+          <p class="card-desc">Disable specific engines to allow searches on them without redirect.</p>
+          <ul id="engine-list" class="engine-table"></ul>
+        </div>
+      </section>
+
+      <!-- ── Schedule section ── -->
+      <section id="sec-schedule" class="section">
+        <div class="section-header">
+          <h2>Schedule (F4)</h2>
+          <p>Automatically enable Search Guard only during selected hours and days.</p>
+        </div>
+
+        <div class="card">
+          <label class="row-toggle">
+            <span class="card-title" style="margin:0">Enable schedule</span>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="schedule-active" />
+              <span class="slider"></span>
+            </label>
+          </label>
+
+          <div id="schedule-fields" class="schedule-fields">
+            <div class="field-row">
+              <label>Active from</label>
+              <input type="time" id="sched-start" value="09:00" class="time-input" />
+              <label>to</label>
+              <input type="time" id="sched-end" value="18:00" class="time-input" />
+            </div>
+            <div class="field-row">
+              <label>Days</label>
+              <div id="day-picker" class="day-picker">
+                <button class="day-btn active" data-day="1">Mon</button>
+                <button class="day-btn active" data-day="2">Tue</button>
+                <button class="day-btn active" data-day="3">Wed</button>
+                <button class="day-btn active" data-day="4">Thu</button>
+                <button class="day-btn active" data-day="5">Fri</button>
+                <button class="day-btn" data-day="6">Sat</button>
+                <button class="day-btn" data-day="0">Sun</button>
+              </div>
+            </div>
+            <button id="save-schedule" class="btn-primary-sm">Save schedule</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Custom engines section ── -->
+      <section id="sec-custom" class="section">
+        <div class="section-header">
+          <h2>Custom Engines (F5)</h2>
+          <p>Add any search engine by providing a URL regex. Use <code>([^&#]*)</code> to capture the query.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Add custom engine</div>
+          <div class="custom-form">
+            <input id="custom-name"  type="text"  placeholder="Engine name (e.g. Kagi)" class="text-input" />
+            <input id="custom-regex" type="text"  placeholder="URL regex (e.g. ^https://kagi\.com/search.*[?&]q=([^&#]*))" class="text-input mono" />
+            <button id="add-custom-engine" class="btn-primary-sm">Add engine</button>
+          </div>
+          <ul id="custom-engine-list" class="custom-engine-list"></ul>
+        </div>
+      </section>
+
+      <!-- ── History section ── -->
+      <section id="sec-history" class="section">
+        <div class="section-header">
+          <h2>Redirect History (F3)</h2>
+          <p>Last 100 intercepted searches.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-toolbar">
+            <span id="history-count" class="muted">0 entries</span>
+            <button id="clear-history" class="btn-danger-sm">Clear history</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="empty-state">No redirects recorded yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Stats section ── -->
+      <section id="sec-stats" class="section">
+        <div class="section-header">
+          <h2>Stats &amp; Insights (F7)</h2>
+          <p>Breakdown of your search activity.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="stat-total" class="stat-big">0</div>
+            <div class="stat-label">Total redirected</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-top-engine" class="stat-big">—</div>
+            <div class="stat-label">Top intercepted engine</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">By engine</div>
+          <div id="engine-breakdown" class="breakdown-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Top queries</div>
+          <div id="top-queries" class="breakdown-list"></div>
+        </div>
+
+        <div class="card-toolbar" style="margin-top:8px">
+          <button id="clear-stats" class="btn-danger-sm">Reset stats</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Blocked — Search Guard</title>
+  <link rel="stylesheet" href="block.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="shield">
+      <svg width="48" height="48" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="14" fill="#174ea6"/>
+        <path d="M14 7v8l4 2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="14" cy="14" r="5" stroke="white" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+    <h1>Search Guard</h1>
+    <p class="subtitle">You searched on <strong id="engine-name">an alternative engine</strong></p>
+    <div class="query-box">
+      <span class="query-label">Query</span>
+      <span id="query-text" class="query-text">…</span>
+    </div>
+    <div class="actions">
+      <button id="btn-redirect" class="btn btn-primary">
+        Redirect to <span id="target-name">Google</span>
+      </button>
+      <button id="btn-continue" class="btn btn-ghost">
+        Continue on <span id="engine-name-2">this engine</span>
+      </button>
+    </div>
+    <p class="hint">Or disable block mode in the extension popup.</p>
+  </div>
+  <script src="block.js"></script>
+</body>
+</html>
